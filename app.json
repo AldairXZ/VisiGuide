@@ -19,7 +19,13 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.aldairxz.VisiGuideApp",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBDtSfR9h2k2mH1KCKoqXd1L90SKNR4X0w"
+        }
+      }
     },
     "web": {
       "output": "static",
@@ -38,11 +44,38 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "VisiGuide necesita acceso a la cámara para que la Inteligencia Artificial detecte obstáculos en tu camino."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "VisiGuide necesita tu ubicación para enviar tus coordenadas exactas en caso de emergencia."
+        }
+      ],
+      "expo-notifications",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c9c1cd50-b872-4457-aadf-051c353f47ce"
+      }
+    },
+    "owner": "aldairxz",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c9c1cd50-b872-4457-aadf-051c353f47ce"
     }
   }
 }
