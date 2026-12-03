@@ -8,15 +8,13 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [cargando, setCargando] = useState(false);
-
-  const API_URL = 'https://visiguide-backend.onrender.com'; 
+  const API_URL = 'https://visiguide-backend.onrender.com';
 
   const handleRegister = async () => {
     if (!nombre || !email || !password) {
       Alert.alert('Error', 'Todos los campos son obligatorios.');
       return;
     }
-
     setCargando(true);
     try {
       const respuesta = await fetch(`${API_URL}/api/registro`, {
@@ -24,9 +22,7 @@ export default function RegisterScreen() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre, email, password }),
       });
-
       const datos = await respuesta.json();
-
       if (respuesta.ok) {
         Alert.alert('¡Éxito!', 'Cuenta creada correctamente. Ahora puedes iniciar sesión.');
         router.back();
@@ -47,23 +43,19 @@ export default function RegisterScreen() {
         <Text style={styles.title}>Crear Cuenta</Text>
         <Text style={styles.subtitle}>Únete para proteger a los tuyos</Text>
       </View>
-
       <View style={styles.formContainer}>
         <View style={styles.inputContainer}>
           <Ionicons name="person-outline" size={20} color="#6B7280" style={styles.icon} />
           <TextInput style={styles.input} placeholder="Nombre completo" placeholderTextColor="#9CA3AF" value={nombre} onChangeText={setNombre} />
         </View>
-
         <View style={styles.inputContainer}>
           <Ionicons name="mail-outline" size={20} color="#6B7280" style={styles.icon} />
           <TextInput style={styles.input} placeholder="Correo electrónico" placeholderTextColor="#9CA3AF" keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} />
         </View>
-
         <View style={styles.inputContainer}>
           <Ionicons name="lock-closed-outline" size={20} color="#6B7280" style={styles.icon} />
           <TextInput style={styles.input} placeholder="Contraseña" placeholderTextColor="#9CA3AF" secureTextEntry value={password} onChangeText={setPassword} />
         </View>
-
         {cargando ? (
           <ActivityIndicator size="large" color="#10B981" style={{ marginTop: 20 }} />
         ) : (

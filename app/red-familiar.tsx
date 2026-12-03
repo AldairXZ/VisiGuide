@@ -1,7 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, Alert, Platform } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-// IMPORTAMOS EL STACK AQUÍ
 import { router, useLocalSearchParams, useFocusEffect, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -9,7 +8,6 @@ export default function RedFamiliarScreen() {
   const [miembros, setMiembros] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [codigoBaston, setCodigoBaston] = useState(null);
-
   const { emailUsuario } = useLocalSearchParams();
   const API_URL = 'https://visiguide-backend.onrender.com';
 
@@ -27,11 +25,9 @@ export default function RedFamiliarScreen() {
       const resBastones = await fetch(`${API_URL}/api/mis-bastones/${emailUsuario}`);
       if (!resBastones.ok) throw new Error('Error al buscar bastones');
       const bastones = await resBastones.json();
-
       if (bastones.length > 0) {
         const miCodigo = bastones[0].codigo_serie;
         setCodigoBaston(miCodigo);
-
         const resRed = await fetch(`${API_URL}/api/red-familiar/${miCodigo}`);
         if (resRed.ok) {
           const red = await resRed.json();
@@ -70,22 +66,18 @@ export default function RedFamiliarScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      {/* AQUÍ ESTÁ LA LÍNEA QUE ESCONDE LA CABECERA POR DEFECTO */}
       <Stack.Screen options={{ headerShown: false }} />
-
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
           <Ionicons name="chevron-back" size={28} color="#1F2937" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Círculo de Cuidado</Text>
-        <View style={{ width: 28 }} /> 
+        <View style={{ width: 28 }} />
       </View>
-
       <View style={styles.container}>
         <Text style={styles.subtitle}>
           {codigoBaston ? `Personas vinculadas al bastón ${codigoBaston}` : 'Gestión de tu red de seguridad'}
         </Text>
-
         {cargando ? (
           <ActivityIndicator size="large" color="#2563EB" style={{ marginTop: 40 }} />
         ) : !codigoBaston ? (

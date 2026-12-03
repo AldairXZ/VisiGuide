@@ -41,3 +41,6 @@ app-example
 # generated native folders
 /ios
 /android
+
+# IDE (configuración local, no del proyecto)
+.idea/

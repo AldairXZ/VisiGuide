@@ -1,0 +1,7 @@
+# Normalizar saltos de línea en archivos de texto.
+* text=auto
+
+# Los pesos del modelo son binarios: nunca normalizarlos.
+*.bin binary
+*.png binary
+*.jpg binary

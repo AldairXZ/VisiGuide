@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
-// IMPORTAMOS EL STACK AQUÍ
 import { router, useLocalSearchParams, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,7 +9,6 @@ export default function LinkDeviceScreen() {
   const [cargando, setCargando] = useState(false);
   const [misBastones, setMisBastones] = useState([]);
   const [cargandoLista, setCargandoLista] = useState(true);
-
   const { emailUsuario } = useLocalSearchParams();
   const API_URL = 'https://visiguide-backend.onrender.com';
 
@@ -87,9 +85,7 @@ export default function LinkDeviceScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      {/* AQUÍ ESTÁ LA LÍNEA QUE ESCONDE LA CABECERA POR DEFECTO */}
       <Stack.Screen options={{ headerShown: false }} />
-
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
           <View style={styles.header}>
@@ -97,9 +93,8 @@ export default function LinkDeviceScreen() {
               <Ionicons name="chevron-back" size={28} color="#1F2937" />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Mis Dispositivos</Text>
-            <View style={{ width: 28 }} /> 
+            <View style={{ width: 28 }} />
           </View>
-
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Bastones Vinculados</Text>
             {cargandoLista ? (
@@ -119,20 +114,14 @@ export default function LinkDeviceScreen() {
                     <Text style={styles.deviceCode}>{baston.codigo_serie}</Text>
                     <Text style={styles.deviceRole}>Vinculado como: {baston.parentesco}</Text>
                   </View>
-                  {/* BOTÓN DE ELIMINAR */}
-                  <TouchableOpacity 
-                    style={styles.deleteButton} 
-                    onPress={() => confirmarDesvinculacion(baston.codigo_serie)}
-                  >
+                  <TouchableOpacity style={styles.deleteButton} onPress={() => confirmarDesvinculacion(baston.codigo_serie)}>
                     <Ionicons name="trash-outline" size={22} color="#EF4444" />
                   </TouchableOpacity>
                 </View>
               ))
             )}
           </View>
-
           <View style={styles.divider} />
-
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Vincular Nuevo</Text>
             <View style={styles.inputContainer}>
