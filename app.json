@@ -25,7 +25,13 @@
         "googleMaps": {
           "apiKey": "AIzaSyBDtSfR9h2k2mH1KCKoqXd1L90SKNR4X0w"
         }
-      }
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "output": "static",
@@ -67,15 +73,15 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c9c1cd50-b872-4457-aadf-051c353f47ce"
+        "projectId": "6dda90ef-d9e1-4440-a48b-285e7f671573"
       }
     },
-    "owner": "aldairxz",
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/c9c1cd50-b872-4457-aadf-051c353f47ce"
-    }
+      "url": "https://u.expo.dev/6dda90ef-d9e1-4440-a48b-285e7f671573"
+    },
+    "owner": "stefano_pruebas"
   }
 }
