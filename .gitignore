@@ -44,3 +44,6 @@ app-example
 
 # IDE (configuración local, no del proyecto)
 .idea/
+
+# APK generado localmente (se descarga de EAS, no se versiona)
+apk/
